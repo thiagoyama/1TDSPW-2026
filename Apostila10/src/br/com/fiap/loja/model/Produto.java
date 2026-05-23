@@ -3,13 +3,18 @@ package br.com.fiap.loja.model;
 public class Produto {
 
     private String nome;
-    private double preco;
+    protected double preco; //permite que as classes filhas acessem o atributo protected
     private String codigoBarra;
 
     public Produto(String nome, double preco, String codigoBarra) {
         this.nome = nome;
         this.preco = preco;
         this.codigoBarra = codigoBarra;
+    }
+
+    @Override
+    public String toString() {
+        return "Nome: " + nome + ", preço: " + preco + ", código de barra: " + codigoBarra;
     }
 
     //Calcular o valor final com desconto em % de desconto
@@ -31,7 +36,7 @@ public class Produto {
         } else if (cupom.equals("FIAP30")){
             porcentagem = 30;
         }
-        return calcularDesconto(porcentagem);
+        return preco * (100 - porcentagem) /100;
     }
 
     public String getNome() {
